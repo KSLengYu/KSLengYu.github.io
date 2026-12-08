@@ -59,11 +59,33 @@ const homeProjects = featuredOrder
             <span data-i18n="en">All {REPOS.length} Projects</span>
             <Icon name="chevron-right" size={16} />
           </a>
+          <img
+            class="lxh-sticker lxh-sticker--bordered lxh-human-accent"
+            data-lxh-pet="playheixiu"
+            src="/lxh/anim-play-heixiu.webp"
+            alt="罗小黑（逗黑咻玩）"
+            width="49"
+            height="48"
+            decoding="async"
+          />
         </div>
       </div>
 
       <!-- Social Accounts Unified Panel -->
-      <aside class="panel" aria-label="Social accounts">
+      <div class="lxh-panel-wrap">
+        <div class="lxh-social-perch">
+          <img
+            class="lxh-sticker"
+            data-lxh-pet="heixiuwatch"
+            src="/lxh/anim-heixiu-watch.webp"
+            alt="黑咻（暗中观察）"
+            width="30"
+            height="38"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <aside class="panel" aria-label="Social accounts">
         <div class="social-card-head">
           <span>
             <span data-i18n="zh">社交账号与联系</span>
@@ -125,34 +147,49 @@ const homeProjects = featuredOrder
             </div>
           </div>
         ))}
-      </aside>
+        </aside>
+      </div>
     </div>
 
     <!-- Device Lineup Unified Panel -->
-    <div class="panel device-panel reveal" style="--reveal-delay: 40ms;" aria-label="My devices">
-      <div class="social-card-head">
-        <span>
-          <span data-i18n="zh">主力设备清单</span>
-          <span data-i18n="en">Device Lineup</span>
-        </span>
-        <span class="tabular">05</span>
+    <div class="lxh-panel-wrap lxh-panel-wrap--device reveal" style="--reveal-delay: 40ms;">
+      <div class="lxh-device-perch">
+        <img
+          class="lxh-sticker lxh-sticker--bordered"
+          data-lxh-pet="guitar"
+          src="/lxh/anim-guitar.webp"
+          alt="罗小黑（弹吉他）"
+          width="55"
+          height="48"
+          loading="lazy"
+          decoding="async"
+        />
       </div>
+      <div class="panel device-panel" aria-label="My devices">
+        <div class="social-card-head">
+          <span>
+            <span data-i18n="zh">主力设备清单</span>
+            <span data-i18n="en">Device Lineup</span>
+          </span>
+          <span class="tabular">05</span>
+        </div>
 
-      <div class="device-grid">
-        {DEVICES.map((device) => (
-          <div class="device-item">
-            <span class="device-icon">
-              <Icon name={device.icon} size={19} />
-            </span>
-            <div class="device-main">
-              <div class="device-name">{device.name}</div>
-              {device.spec && <div class="device-spec">{device.spec}</div>}
+        <div class="device-grid">
+          {DEVICES.map((device) => (
+            <div class="device-item">
+              <span class="device-icon">
+                <Icon name={device.icon} size={19} />
+              </span>
+              <div class="device-main">
+                <div class="device-name">{device.name}</div>
+                {device.spec && <div class="device-spec">{device.spec}</div>}
+              </div>
+              <span class={device.dualBoot ? 'tag tag-accent tabular' : 'tag tabular'}>
+                {device.os}
+              </span>
             </div>
-            <span class={device.dualBoot ? 'tag tag-accent tabular' : 'tag tabular'}>
-              {device.os}
-            </span>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </div>
   </section>
@@ -160,10 +197,33 @@ const homeProjects = featuredOrder
   <!-- Featured Projects (12-column Apple Keynote Bento Grid) -->
   <section class="wrap-grid section">
     <div class="section-head">
-      <h2 class="section-title">
-        <span data-i18n="zh">精选项目</span>
-        <span data-i18n="en">Selected Projects</span>
-      </h2>
+      <div class="lxh-heading-row">
+        <h2 class="section-title">
+          <span data-i18n="zh">精选项目</span>
+          <span data-i18n="en">Selected Projects</span>
+        </h2>
+        <img
+          class="lxh-sticker lxh-heixiu-mini"
+          src="/lxh/anim-heixiu-happy.webp"
+          alt=""
+          width="33"
+          height="28"
+          loading="lazy"
+          decoding="async"
+          aria-hidden="true"
+        />
+        <span class="lxh-projects-pet" aria-hidden="true">
+          <img
+            class="lxh-sticker"
+            src="/lxh/anim-leaf.webp"
+            alt=""
+            width="36"
+            height="36"
+            loading="lazy"
+            decoding="async"
+          />
+        </span>
+      </div>
 
       <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
         <div class="seg" role="group" aria-label="Filter projects" data-filter-group="projects" data-sliding-seg>
@@ -314,29 +374,54 @@ const homeProjects = featuredOrder
   <!-- About & Focus Areas (Unified Panel + Hairlines) -->
   <section class="wrap-grid section reveal">
     <div class="section-head">
-      <h2 class="section-title">
-        <span data-i18n="zh">专注方向</span>
-        <span data-i18n="en">Focus Areas</span>
-      </h2>
+      <div class="lxh-heading-row">
+        <h2 class="section-title">
+          <span data-i18n="zh">专注方向</span>
+          <span data-i18n="en">Focus Areas</span>
+        </h2>
+        <img
+          class="lxh-sticker lxh-sticker--bordered lxh-focus-human"
+          data-lxh-pet="think"
+          src="/lxh/human-think.webp"
+          alt="罗小黑（思考）"
+          width="49"
+          height="48"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
     </div>
 
-    <div class="panel panel-grid-2">
-      {FOCUS_AREAS.map((area) => (
-        <div class="panel-cell">
-          <div class="panel-cell-label tabular">
-            <span data-i18n="zh">{area.label.zh}</span>
-            <span data-i18n="en">{area.label.en}</span>
+    <div class="lxh-panel-wrap">
+      <div class="lxh-focus-pet" aria-hidden="true">
+        <img
+          class="lxh-sticker lxh-sticker--bordered"
+          src="/lxh/anim-drumstick.webp"
+          alt=""
+          width="52"
+          height="46"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div class="panel panel-grid-2">
+        {FOCUS_AREAS.map((area) => (
+          <div class="panel-cell">
+            <div class="panel-cell-label tabular">
+              <span data-i18n="zh">{area.label.zh}</span>
+              <span data-i18n="en">{area.label.en}</span>
+            </div>
+            <h3 class="panel-cell-title">
+              <span data-i18n="zh">{area.title.zh}</span>
+              <span data-i18n="en">{area.title.en}</span>
+            </h3>
+            <p class="panel-cell-desc">
+              <span data-i18n="zh">{area.desc.zh}</span>
+              <span data-i18n="en">{area.desc.en}</span>
+            </p>
           </div>
-          <h3 class="panel-cell-title">
-            <span data-i18n="zh">{area.title.zh}</span>
-            <span data-i18n="en">{area.title.en}</span>
-          </h3>
-          <p class="panel-cell-desc">
-            <span data-i18n="zh">{area.desc.zh}</span>
-            <span data-i18n="en">{area.desc.en}</span>
-          </p>
-        </div>
-      ))}
+        ))}
+      </div>
     </div>
   </section>
 
@@ -345,7 +430,21 @@ const homeProjects = featuredOrder
     <div class="sync-strip">
       <div class="sync-strip-info">
         <span class="live-dot" aria-hidden="true"></span>
+        <img
+          class="lxh-sticker lxh-sticker--bordered lxh-sync-pet"
+          src="/lxh/anim-watermelon.webp"
+          alt=""
+          width="26"
+          height="28"
+          loading="lazy"
+          decoding="async"
+          aria-hidden="true"
+        />
         <span>
+          <span class="lxh-flavor-tag">
+            <span data-i18n="zh">妖灵会馆 · </span>
+            <span data-i18n="en">Spirit Guild · </span>
+          </span>
           <span data-i18n="zh">每 6 小时自动同步自 GitHub（共 {REPOS.length} 个仓库 · 最近同步 {formatShortDate(SYNCED_AT)}）</span>
           <span data-i18n="en">Auto-synced from GitHub every 6 hours ({REPOS.length} repos · updated {formatShortDate(SYNCED_AT)})</span>
         </span>

@@ -8,10 +8,32 @@ const originalCount = REPOS.filter((r) => !r.fork).length;
 
 <BaseLayout title="Projects" description="All open-source repositories synced automatically from KSLengYu on GitHub.">
   <section class="wrap-grid hero" style="padding-bottom: 24px;">
-    <h1 class="hero-title">
-      <span data-i18n="zh">全部项目</span>
-      <span data-i18n="en">Projects</span>
-    </h1>
+    <div class="lxh-projects-hero-row">
+      <h1 class="hero-title">
+        <span data-i18n="zh">全部项目</span>
+        <span data-i18n="en">Projects</span>
+      </h1>
+      <span class="lxh-projects-hero-pets">
+        <img
+          class="lxh-sticker lxh-sticker--bordered lxh-projects-human"
+          data-lxh-pet="nod"
+          src="/lxh/human-nod.webp"
+          alt="罗小黑（点头）"
+          width="51"
+          height="50"
+          decoding="async"
+        />
+        <img
+          class="lxh-sticker lxh-projects-cat"
+          src="/lxh/anim-surf.webp"
+          alt=""
+          width="50"
+          height="46"
+          decoding="async"
+          aria-hidden="true"
+        />
+      </span>
+    </div>
     <p class="hero-sub">
       <span data-i18n="zh">自动同步自 GitHub（共 {REPOS.length} 个活跃仓库，其中 {originalCount} 个原创项目），每个项目均含站内 README 与 Releases。</span>
       <span data-i18n="en">Automatically synced from GitHub ({REPOS.length} active repositories, {originalCount} original) with on-site READMEs and Releases.</span>

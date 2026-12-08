@@ -1,0 +1,282 @@
+---
+const catGifs = [
+  { src: '/lxh/anim-leaf.webp', zh: '撑荷叶', en: 'Leaf', qZh: '玉米分你一半，剩下的归比丢', qEn: 'Half the corn for you, half for Bidiu' },
+  { src: '/lxh/anim-guitar.webp', zh: '弹吉他', en: 'Guitar', qZh: '给你的 SidecarFix 弹一首～', qEn: 'Playing a tune for SidecarFix~' },
+  { src: '/lxh/anim-drumstick.webp', zh: '啃鸡腿', en: 'Snack', qZh: '写完驱动必须加个大鸡腿！', qEn: 'Big drumstick reward after fixing kexts!' },
+  { src: '/lxh/anim-watermelon.webp', zh: '吃西瓜', en: 'Melon', qZh: '西瓜配黑苹果，夏天快乐翻倍', qEn: 'Watermelon + Hackintosh = double chill' },
+  { src: '/lxh/anim-burger.webp', zh: '炫汉堡', en: 'Burger', qZh: '超大汉堡！吃饱才有力气编译内核', qEn: 'Huge burger! Fueled up for building' },
+  { src: '/lxh/anim-surf.webp', zh: '踏浪冲浪', en: 'Surf', qZh: '乘风破浪，AWDL 无线 60fps 起飞～', qEn: 'Surfing smooth 60fps wireless waves~' },
+  { src: '/lxh/anim-coins.webp', zh: '数红包', en: 'Coins', qZh: '仓库 Star 和收益喜加一～', qEn: 'Stars going up~ happy cat dance' },
+  { src: '/lxh/anim-play-heixiu.webp', zh: '玩黑咻', en: 'Heixiu', qZh: '捏一捏黑咻，灵质瞬间回满', qEn: 'Squishing Heixiu restores full spirit!' },
+  { src: '/lxh/anim-lick.webp', zh: '舔爪爪', en: 'Lick', qZh: '优雅理毛，等待 CI 自动构建完成', qEn: 'Grooming while CI deploys to Pages' },
+  { src: '/lxh/anim-bye.webp', zh: '挥挥手', en: 'Bye', qZh: '哈喽～ 有新提交记得叫我', qEn: 'Hiya~ ping me on your next commit' },
+  { src: '/lxh/anim-shake.webp', zh: '晃脑袋', en: 'Vibing', qZh: '摇头晃脑听音乐写代码最舒服了', qEn: 'Vibing to music while coding' },
+  { src: '/lxh/anim-run.webp', zh: '撒欢跑', en: 'Run', qZh: '咻地冲过去！灵感不能跑掉', qEn: 'Zoomies activated! Catching an idea' },
+  { src: '/lxh/anim-daze.webp', zh: '趴着发呆', en: 'Daze', qZh: '陪黑咻一起放空大脑五分钟……', qEn: 'Zoning out with Heixiu for 5 mins...' },
+  { src: '/lxh/anim-poke.webp', zh: '扒逗猫棒', en: 'Poke', qZh: '别用光标戳我呀，会痒的喵！', qEn: 'Stop poking me with the cursor, meow!' },
+  { src: '/lxh/anim-wand.webp', zh: '扑逗猫棒', en: 'Wand', qZh: '抓到 Bug 就奖励一根逗猫棒～', qEn: 'Caught the bug, earned the cat wand~' },
+  { src: '/lxh/anim-roll.webp', zh: '滚成团子', en: 'Roll', qZh: '滚成一个圆滚滚的黑色小毛球', qEn: 'Rolling into a neat little black fluff' },
+  { src: '/lxh/anim-lie.webp', zh: '摇尾巴', en: 'Tail Wag', qZh: '趴着休息一会，AWDL 信号稳稳的', qEn: 'Chilling here, AWDL signal steady' },
+  { src: '/lxh/anim-back.webp', zh: '看黑咻', en: 'Back', qZh: '头顶黑咻，背影也是全村最酷', qEn: 'Heixiu on my head, looking cool' },
+  { src: '/lxh/anim-hug.webp', zh: '皇受贴贴', en: 'Hug', qZh: '皇受贴贴～ 今日能量已充满', qEn: 'Cuddling Huangshou~ battery at 100%' },
+  { src: '/lxh/anim-tongue.webp', zh: '馋猫猫', en: 'Yum', qZh: '听说这里有好玩的 Swift 和驱动项目？', qEn: 'Heard there are tasty Swift & kext projects?' },
+  { src: '/lxh/anim-meow.webp', zh: '喵喵叫', en: 'Meow', qZh: '喵～ 今天也顺利驱动了吗？', qEn: 'Meow~ All kexts loaded cleanly today?' },
+  { src: '/lxh/anim-kiss.webp', zh: '贴脸亲', en: 'Kiss', qZh: '比丢皇受都来给你点赞啦！', qEn: 'Sending good vibes to your projects!' },
+  { src: '/lxh/anim-heixiu-happy.webp', zh: '开心黑咻', en: 'Heixiu Yay', qZh: '嘿咻！黑咻开心到原地弹跳', qEn: 'Xiu~ Heixiu bouncing with joy' },
+  { src: '/lxh/anim-heixiu-watch.webp', zh: '黑咻盯梢', en: 'Heixiu Watch', qZh: '黑咻正在暗中观察你的每一次提交', qEn: 'Heixiu quietly watching every commit' },
+];
+
+const humanGifs = [
+  { src: '/lxh/human-thumbsup.webp', zh: '点赞加鸡腿', en: 'Thumbs Up', qZh: '耶！这个项目写得也太棒了吧～', qEn: 'Awesome! Big thumbs up for your code~' },
+  { src: '/lxh/human-peace.webp', zh: '比耶眨眼', en: 'Peace', qZh: '比耶！今天也是灵质满满的一天', qEn: 'Peace! Full spirit energy today' },
+  { src: '/lxh/human-wink.webp', zh: '指你比心', en: 'Wink', qZh: '咻～ 收到指令，马上出发！', qEn: 'Wink~ Command received, on it!' },
+  { src: '/lxh/human-phone.webp', zh: '低头看机', en: 'Phone', qZh: '看看今天 iOS 27.0.1 和黑苹果有没有更新', qEn: 'Checking iOS & Hackintosh updates...' },
+  { src: '/lxh/human-think.webp', zh: '托腮思考', en: 'Think', qZh: '让我琢磨琢磨这个 kext 时序……', qEn: 'Hmm... debugging this kext timing...' },
+  { src: '/lxh/human-nod.webp', zh: '乖巧点头', en: 'Nod', qZh: '嗯嗯！你说得对，我这就照办', qEn: 'Nod nod! Sounds good to me' },
+  { src: '/lxh/human-eavesdrop.webp', zh: '悄悄偷听', en: 'Peek', qZh: '我没在摸鱼，只是在旁听需求啦', qEn: 'Not slacking—just quietly listening in' },
+  { src: '/lxh/human-lazy.webp', zh: '趴平摸鱼', en: 'Lazy', qZh: '构建完成了，今天就在这里躺平吧～', qEn: 'Build green! Time to loaf right here~' },
+];
+---
+
+<div class="lxh-buddy" id="lxh-buddy" aria-live="polite">
+  <div class="lxh-buddy-bubble" id="lxh-buddy-bubble">
+    <span data-i18n="zh" id="lxh-bubble-zh">喵～ 今天也顺利驱动了吗？</span>
+    <span data-i18n="en" id="lxh-bubble-en">Meow~ All kexts loaded cleanly today?</span>
+  </div>
+
+  <div class="lxh-drawer" id="lxh-drawer" role="dialog" aria-label="Luo Xiaohei Sticker Pack">
+    <div class="lxh-drawer-head">
+      <span class="lxh-drawer-title">
+        <span data-i18n="zh">罗小黑图鉴 · 点选切换挂件</span>
+        <span data-i18n="en">Xiaohei Pack · Pick Buddy</span>
+      </span>
+      <button type="button" class="icon-btn" id="lxh-drawer-close" aria-label="Close sticker pack" style="width: 28px; height: 28px; min-height: 28px;">
+        ✕
+      </button>
+    </div>
+
+    <div class="lxh-drawer-sub">
+      <span data-i18n="zh">小黑 &amp; 黑咻动图（24）</span>
+      <span data-i18n="en">Cat &amp; Heixiu GIFs (24)</span>
+    </div>
+    <div class="lxh-drawer-grid">
+      {catGifs.map((item) => (
+        <button
+          type="button"
+          class="lxh-drawer-item"
+          data-pick-sticker={item.src}
+          data-q-zh={item.qZh}
+          data-q-en={item.qEn}
+        >
+          <img src={item.src} alt={item.en} loading="lazy" decoding="async" />
+          <span data-i18n="zh">{item.zh}</span>
+          <span data-i18n="en">{item.en}</span>
+        </button>
+      ))}
+    </div>
+
+    <div class="lxh-drawer-sub">
+      <span data-i18n="zh">Q版人类小黑动图（8）</span>
+      <span data-i18n="en">Human Xiaohei GIFs (8)</span>
+    </div>
+    <div class="lxh-drawer-grid">
+      {humanGifs.map((item) => (
+        <button
+          type="button"
+          class="lxh-drawer-item"
+          data-pick-sticker={item.src}
+          data-q-zh={item.qZh}
+          data-q-en={item.qEn}
+        >
+          <img src={item.src} alt={item.en} loading="lazy" decoding="async" />
+          <span data-i18n="zh">{item.zh}</span>
+          <span data-i18n="en">{item.en}</span>
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <div class="lxh-buddy-row">
+    <button
+      type="button"
+      class="lxh-drawer-toggle"
+      id="lxh-drawer-toggle"
+      aria-expanded="false"
+      aria-controls="lxh-drawer"
+    >
+      <span data-i18n="zh">表情包 32</span>
+      <span data-i18n="en">Stickers 32</span>
+    </button>
+
+    <button
+      type="button"
+      class="lxh-buddy-btn"
+      id="lxh-buddy-btn"
+      aria-label="Interact with Xiaohei"
+      title="点一点切换表情 / Click to cycle Xiaohei"
+    >
+      <img
+        class="lxh-sticker lxh-sticker--bordered lxh-buddy-img-c"
+        id="lxh-buddy-anim"
+        src="/lxh/anim-leaf.webp"
+        alt=""
+        width="57"
+        height="58"
+        decoding="async"
+      />
+    </button>
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    const drawer = document.getElementById('lxh-drawer');
+    const drawerToggle = document.getElementById('lxh-drawer-toggle');
+    const drawerClose = document.getElementById('lxh-drawer-close');
+    const buddy = document.getElementById('lxh-buddy');
+    const buddyBtn = document.getElementById('lxh-buddy-btn');
+    const buddyAnim = document.getElementById('lxh-buddy-anim');
+    const bubbleZh = document.getElementById('lxh-bubble-zh');
+    const bubbleEn = document.getElementById('lxh-bubble-en');
+    const pickButtons = Array.from(document.querySelectorAll('[data-pick-sticker]'));
+
+    let aIdx = 0;
+    let bubbleTimer = null;
+
+    const closeDrawer = () => {
+      if (drawer) drawer.classList.remove('open');
+      if (drawerToggle) drawerToggle.setAttribute('aria-expanded', 'false');
+    };
+
+    const speak = (custom) => {
+      if (!buddy || !bubbleZh || !bubbleEn) return;
+      bubbleZh.textContent = custom.zh;
+      bubbleEn.textContent = custom.en;
+      buddy.classList.add('is-speaking');
+      if (bubbleTimer) clearTimeout(bubbleTimer);
+      bubbleTimer = setTimeout(() => buddy.classList.remove('is-speaking'), 2800);
+    };
+
+    const setBuddySticker = (src, zh, en, persist) => {
+      if (buddyAnim && src) buddyAnim.setAttribute('src', src);
+      pickButtons.forEach((b) => b.classList.toggle('is-active', b.getAttribute('data-pick-sticker') === src));
+      if (persist) {
+        try { localStorage.setItem('site-lxh-buddy', src); } catch {}
+      }
+      if (zh && en) speak({ zh, en });
+    };
+
+    try {
+      const savedBuddy = localStorage.getItem('site-lxh-buddy');
+      const match = pickButtons.find((b) => b.getAttribute('data-pick-sticker') === savedBuddy);
+      if (match && buddyAnim) {
+        buddyAnim.setAttribute('src', savedBuddy);
+        match.classList.add('is-active');
+      } else {
+        const defaultBtn = pickButtons.find((b) => b.getAttribute('data-pick-sticker') === '/lxh/anim-leaf.webp');
+        if (defaultBtn) defaultBtn.classList.add('is-active');
+        if (buddyAnim) buddyAnim.setAttribute('src', '/lxh/anim-leaf.webp');
+      }
+    } catch {}
+
+    if (buddyBtn) {
+      buddyBtn.addEventListener('click', () => {
+        if (pickButtons.length === 0) return;
+        aIdx = (aIdx + 1) % pickButtons.length;
+        const b = pickButtons[aIdx];
+        setBuddySticker(
+          b.getAttribute('data-pick-sticker'),
+          b.getAttribute('data-q-zh'),
+          b.getAttribute('data-q-en'),
+          true
+        );
+      });
+    }
+
+    if (drawerToggle && drawer) {
+      drawerToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = drawer.classList.toggle('open');
+        drawerToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+    }
+
+    if (drawerClose) {
+      drawerClose.addEventListener('click', closeDrawer);
+    }
+
+    if (drawer) {
+      drawer.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-pick-sticker]');
+        if (!btn) return;
+        setBuddySticker(
+          btn.getAttribute('data-pick-sticker'),
+          btn.getAttribute('data-q-zh'),
+          btn.getAttribute('data-q-en'),
+          true
+        );
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      if (drawer && drawer.classList.contains('open') && !e.target.closest('#lxh-buddy')) {
+        closeDrawer();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeDrawer();
+    });
+
+    const petQuotes = {
+      playheixiu: { zh: '捏一捏黑咻，灵质瞬间回满～', en: 'Squishing Heixiu restores full spirit!' },
+      heixiuwatch: { zh: '咻… 黑咻正在暗中观察你的社交账号', en: 'Xiu... Heixiu quietly watching your socials' },
+      guitar: { zh: '给黑苹果和主力设备弹一首小曲～', en: 'Playing a tune for your Hackintosh lineup~' },
+      think: { zh: '琢磨驱动、内核和实用小工具中……', en: 'Thinking through kexts & tools...' },
+      nod: { zh: '嗯嗯！全部仓库都自动同步好了', en: 'Nod nod! Every repo synced cleanly' },
+    };
+
+    document.querySelectorAll('[data-lxh-pet]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        el.classList.remove('is-boing');
+        void el.offsetWidth;
+        el.classList.add('is-boing');
+        const key = el.getAttribute('data-lxh-pet');
+        if (key && petQuotes[key]) speak(petQuotes[key]);
+      });
+    });
+
+    const heixiuImg = document.querySelector('.heixiu-img');
+    if (heixiuImg) {
+      heixiuImg.style.pointerEvents = 'auto';
+      heixiuImg.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        heixiuImg.classList.remove('is-boing');
+        void heixiuImg.offsetWidth;
+        heixiuImg.classList.add('is-boing');
+        speak({ zh: '咻～ 欢迎来到 LEENTTC 灵质频道！', en: 'Xiu~ Welcome to LEENTTC Spirit Channel!' });
+      });
+    }
+
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduced) {
+      document.addEventListener('click', (e) => {
+        if (e.target.closest('a, button, input, textarea, select, [role="button"], [data-lxh-pet]')) return;
+        for (let i = 0; i < 5; i++) {
+          const mote = document.createElement('span');
+          mote.className = i % 2 === 0 ? 'lxh-mote' : 'lxh-mote lxh-mote--cream';
+          const angle = (Math.PI * 2 * i) / 5 + Math.random() * 0.6;
+          const dist = 16 + Math.random() * 20;
+          mote.style.left = `${e.clientX}px`;
+          mote.style.top = `${e.clientY}px`;
+          mote.style.setProperty('--dx', `${Math.round(Math.cos(angle) * dist)}px`);
+          mote.style.setProperty('--dy', `${Math.round(Math.sin(angle) * dist)}px`);
+          document.body.appendChild(mote);
+          setTimeout(() => mote.remove(), 580);
+        }
+      });
+    }
+  })();
+</script>

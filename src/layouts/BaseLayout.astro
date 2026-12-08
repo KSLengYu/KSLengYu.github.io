@@ -1,9 +1,11 @@
 ---
 import '../styles/tokens.css';
 import '../styles/global.css';
+import '../styles/lxh-themes.css';
 import Navbar from '../components/Navbar.astro';
 import SearchSheet from '../components/SearchSheet.astro';
 import Lightbox from '../components/Lightbox.astro';
+import LxhThemeSwitcher from '../components/LxhThemeSwitcher.astro';
 import { SITE } from '../data/site';
 import { getAllPosts } from '../data/posts';
 
@@ -27,7 +29,7 @@ const year = new Date().getFullYear();
 ---
 
 <!doctype html>
-<html lang="zh-CN" data-lang="zh" data-theme="light">
+<html lang="zh-CN" data-lang="zh" data-theme="light" data-lxh="c">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -96,12 +98,25 @@ const year = new Date().getFullYear();
     </main>
     <SearchSheet />
     <Lightbox />
+    <LxhThemeSwitcher />
     <footer class="footer">
       <div class="wrap-grid footer-inner">
-        <div>
-          <span class="tabular">© {year}</span>
-          <span data-i18n="zh"> {SITE.name.zh} ({SITE.handle}) · 托管于 GitHub Pages</span>
-          <span data-i18n="en"> {SITE.name.en} ({SITE.handle}) · Hosted on GitHub Pages</span>
+        <div class="lxh-footer-brand">
+          <img
+            class="lxh-sticker lxh-footer-pet"
+            src="/lxh/anim-hug.webp"
+            alt=""
+            width="39"
+            height="30"
+            loading="lazy"
+            decoding="async"
+            aria-hidden="true"
+          />
+          <div>
+            <span class="tabular">© {year}</span>
+            <span data-i18n="zh"> {SITE.name.zh} ({SITE.handle}) · 托管于 GitHub Pages</span>
+            <span data-i18n="en"> {SITE.name.en} ({SITE.handle}) · Hosted on GitHub Pages</span>
+          </div>
         </div>
         <div class="footer-links">
           <a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
