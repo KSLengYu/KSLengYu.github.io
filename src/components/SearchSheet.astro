@@ -1,0 +1,189 @@
+---
+import Icon from './Icon.astro';
+import { REPOS } from '../data/projects';
+import { getAllPosts } from '../data/posts';
+
+const posts = await getAllPosts();
+
+const searchItems = [
+  ...REPOS.map((r) => ({
+    type: 'repo' as const,
+    titleZh: r.displayName,
+    titleEn: r.displayName,
+    subZh: r.summary.zh,
+    subEn: r.summary.en,
+    meta: r.language + (r.latestRelease ? ` · ${r.latestRelease}` : ''),
+    href: `/projects/${r.name}/`,
+  })),
+  ...posts.map((p) => ({
+    type: 'post' as const,
+    titleZh: p.data.title,
+    titleEn: p.data.titleEn,
+    subZh: p.data.summary,
+    subEn: p.data.summaryEn,
+    meta: p.data.date.toISOString().slice(0, 10),
+    href: `/blog/${p.id}/`,
+  })),
+];
+---
+
+<div class="sheet-backdrop" id="search-backdrop" aria-hidden="true">
+  <div class="sheet search-sheet" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-input-wrap">
+      <Icon name="search" size={18} />
+      <input
+        id="search-input"
+        class="search-input"
+        type="search"
+        autocomplete="off"
+        spellcheck="false"
+        aria-controls="search-results"
+        placeholder={posts.length > 0 ? '搜索项目、驱动、文章… / Search repos & posts…' : '搜索项目与驱动… / Search repositories…'}
+      />
+      <button type="button" class="icon-btn" id="search-close" aria-label="Close search">
+        <Icon name="x" size={18} />
+      </button>
+    </div>
+
+    <div class="sr-only" id="search-live-status" aria-live="polite"></div>
+
+    <div class="sheet-list search-results" id="search-results">
+      {searchItems.map((item) => (
+        <a
+          class="panel-row search-item"
+          href={item.href}
+          data-search-text={`${item.titleZh} ${item.titleEn} ${item.subZh} ${item.subEn} ${item.meta}`.toLowerCase()}
+        >
+          <div class="panel-row-main">
+            <div class="search-item-title">
+              <span class="tag" style="margin-right: 6px;">
+                <span data-i18n="zh">{item.type === 'repo' ? '项目' : '文章'}</span>
+                <span data-i18n="en">{item.type === 'repo' ? 'Repo' : 'Post'}</span>
+              </span>
+              <span data-i18n="zh">{item.titleZh}</span>
+              <span data-i18n="en">{item.titleEn}</span>
+            </div>
+            <p class="panel-row-desc" style="margin-top: 4px;">
+              <span data-i18n="zh">{item.subZh}</span>
+              <span data-i18n="en">{item.subEn}</span>
+            </p>
+          </div>
+          <div class="panel-row-meta tabular hide-sm">
+            <span>{item.meta}</span>
+            <Icon name="chevron-right" size={15} />
+          </div>
+        </a>
+      ))}
+      <div class="search-empty" id="search-empty" style="display: none;">
+        <span data-i18n="zh">没有匹配的项目或文章</span>
+        <span data-i18n="en">No matching repositories or posts</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    const backdrop = document.getElementById('search-backdrop');
+    const input = document.getElementById('search-input');
+    const closeBtn = document.getElementById('search-close');
+    const items = Array.from(document.querySelectorAll('.search-item'));
+    const emptyEl = document.getElementById('search-empty');
+    const liveStatus = document.getElementById('search-live-status');
+    let lastTrigger = null;
+    let selectedIndex = -1;
+
+    const getVisibleItems = () => items.filter((el) => el.style.display !== 'none');
+
+    const updateSelection = (nextIndex) => {
+      const visible = getVisibleItems();
+      items.forEach((el) => el.classList.remove('is-selected'));
+      if (visible.length === 0) {
+        selectedIndex = -1;
+        return;
+      }
+      selectedIndex = ((nextIndex % visible.length) + visible.length) % visible.length;
+      const active = visible[selectedIndex];
+      active.classList.add('is-selected');
+      active.scrollIntoView({ block: 'nearest' });
+    };
+
+    const filter = (q) => {
+      const needle = q.trim().toLowerCase();
+      let shown = 0;
+      items.forEach((el) => {
+        const hay = el.getAttribute('data-search-text') || '';
+        const match = !needle || hay.includes(needle);
+        el.style.display = match ? 'flex' : 'none';
+        if (match) shown++;
+      });
+      if (emptyEl) emptyEl.style.display = shown === 0 ? 'block' : 'none';
+      if (liveStatus) liveStatus.textContent = `${shown} results`;
+      updateSelection(0);
+    };
+
+    const setOpen = (open, trigger, instant = false) => {
+      if (!backdrop) return;
+      if (open) lastTrigger = trigger || document.activeElement;
+      backdrop.classList.toggle('instant', Boolean(instant));
+      backdrop.classList.toggle('open', open);
+      backdrop.setAttribute('aria-hidden', open ? 'false' : 'true');
+      document.body.style.overflow = open ? 'hidden' : '';
+      if (open && input) {
+        input.value = '';
+        filter('');
+        setTimeout(() => input.focus(), instant ? 0 : 40);
+      } else if (!open && lastTrigger && typeof lastTrigger.focus === 'function') {
+        lastTrigger.focus();
+      }
+    };
+
+    document.addEventListener('click', (e) => {
+      const trigger = e.target.closest('[data-search-open]');
+      if (trigger) setOpen(true, trigger, false);
+    });
+
+    items.forEach((el) => {
+      el.addEventListener('pointerenter', () => {
+        const visible = getVisibleItems();
+        const idx = visible.indexOf(el);
+        if (idx >= 0) updateSelection(idx);
+      });
+    });
+
+    if (closeBtn) closeBtn.addEventListener('click', () => setOpen(false, null, false));
+    if (backdrop) {
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) setOpen(false, null, false);
+      });
+    }
+    if (input) {
+      input.addEventListener('input', () => filter(input.value));
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          updateSelection(selectedIndex + 1);
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          updateSelection(selectedIndex - 1);
+        } else if (e.key === 'Enter') {
+          const visible = getVisibleItems();
+          if (selectedIndex >= 0 && visible[selectedIndex]) {
+            e.preventDefault();
+            window.location.href = visible[selectedIndex].getAttribute('href') || '/';
+          }
+        }
+      });
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        const isOpen = backdrop?.classList.contains('open');
+        setOpen(!isOpen, null, true);
+      } else if (e.key === 'Escape' && backdrop && backdrop.classList.contains('open')) {
+        setOpen(false, null, true);
+      }
+    });
+  })();
+</script>

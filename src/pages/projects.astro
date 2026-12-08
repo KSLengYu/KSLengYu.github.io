@@ -1,0 +1,155 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { REPOS, SYNCED_AT, formatShortDate } from '../data/projects';
+
+const originalCount = REPOS.filter((r) => !r.fork).length;
+---
+
+<BaseLayout title="Projects" description="All open-source repositories synced automatically from KSLengYu on GitHub.">
+  <section class="wrap-grid hero" style="padding-bottom: 24px;">
+    <h1 class="hero-title">
+      <span data-i18n="zh">全部项目</span>
+      <span data-i18n="en">Projects</span>
+    </h1>
+    <p class="hero-sub">
+      <span data-i18n="zh">自动同步自 GitHub（共 {REPOS.length} 个活跃仓库，其中 {originalCount} 个原创项目），每个项目均含站内 README 与 Releases。</span>
+      <span data-i18n="en">Automatically synced from GitHub ({REPOS.length} active repositories, {originalCount} original) with on-site READMEs and Releases.</span>
+    </p>
+  </section>
+
+  <section class="wrap-grid section" style="padding-top: 8px;">
+    <div class="section-head">
+      <div class="seg" role="group" aria-label="Filter projects" data-filter-group="all-projects" data-sliding-seg>
+        <button type="button" class="active" data-filter="all">
+          <span data-i18n="zh">全部 ({REPOS.length})</span>
+          <span data-i18n="en">All ({REPOS.length})</span>
+        </button>
+        <button type="button" data-filter="original">
+          <span data-i18n="zh">原创 ({originalCount})</span>
+          <span data-i18n="en">Original ({originalCount})</span>
+        </button>
+        <button type="button" data-filter="kernel">
+          <span data-i18n="zh">macOS 驱动</span>
+          <span data-i18n="en">Kernel</span>
+        </button>
+        <button type="button" data-filter="tools">
+          <span data-i18n="zh">实用工具</span>
+          <span data-i18n="en">Tools</span>
+        </button>
+      </div>
+
+      <span class="tabular" style="font-size: 13px; color: var(--text-3);">
+        <span data-i18n="zh">同步于 {formatShortDate(SYNCED_AT)}</span>
+        <span data-i18n="en">Synced {formatShortDate(SYNCED_AT)}</span>
+      </span>
+    </div>
+
+    <div class="card-grid" id="all-project-grid">
+      {REPOS.map((project) => (
+        <article
+          class="card"
+          data-category={project.category}
+          data-fork={project.fork ? 'true' : 'false'}
+          data-glint
+        >
+          <div>
+            <div class="card-top">
+              <div style="display: flex; align-items: center; gap: 10px;">
+                {project.iconUrl && (
+                  <img
+                    class="app-icon-tile"
+                    src={project.iconUrl}
+                    alt={project.displayName}
+                    width="36"
+                    height="36"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                )}
+                <span class="card-lang">{project.language}</span>
+              </div>
+              <span class={project.badge.en === 'Original' ? 'tag tag-accent' : 'tag'}>
+                <span data-i18n="zh">{project.badge.zh}</span>
+                <span data-i18n="en">{project.badge.en}</span>
+              </span>
+            </div>
+            <h2 class="card-title">
+              <a href={`/projects/${project.name}/`} style="text-decoration: none;">
+                {project.displayName}
+              </a>
+            </h2>
+            <p class="card-desc">
+              <span data-i18n="zh">{project.summary.zh}</span>
+              <span data-i18n="en">{project.summary.en}</span>
+            </p>
+            <div class="card-meta-strip tabular">
+              <span class="card-meta-item">
+                <Icon name="star" size={13} />
+                <span>{project.stars}</span>
+              </span>
+              {project.latestRelease && (
+                <span>· {project.latestRelease}</span>
+              )}
+              {project.license && (
+                <span>· {project.license}</span>
+              )}
+              <span>· {formatShortDate(project.pushedAt)}</span>
+            </div>
+          </div>
+
+          <div class="card-actions">
+            <a class="card-btn" href={`/projects/${project.name}/`}>
+              <span data-i18n="zh">阅读文档</span>
+              <span data-i18n="en">Read Docs</span>
+              <Icon name="chevron-right" size={15} />
+            </a>
+
+            <div style="display: flex; align-items: center; gap: 12px;">
+              {project.releases.length > 0 && (
+                <a class="card-repo-link" href={`/projects/${project.name}/releases/`}>
+                  <span>Releases ({project.releases.length})</span>
+                </a>
+              )}
+              <a
+                class="card-repo-link"
+                href={project.prUrl || project.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>{project.prUrl ? 'PR #17' : 'GitHub'}</span>
+                <Icon name="arrow-up-right" size={15} />
+              </a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const seg = document.querySelector('[data-filter-group="all-projects"]');
+    const grid = document.getElementById('all-project-grid');
+    if (!seg || !grid) return;
+
+    seg.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-filter]');
+      if (!btn) return;
+      const filter = btn.getAttribute('data-filter');
+      seg.querySelectorAll('button').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      grid.querySelectorAll('[data-category]').forEach((card) => {
+        let match = true;
+        if (filter === 'original') {
+          match = card.getAttribute('data-fork') === 'false';
+        } else if (filter !== 'all') {
+          match = card.getAttribute('data-category') === filter;
+        }
+        card.style.display = match ? 'flex' : 'none';
+      });
+    });
+  })();
+</script>

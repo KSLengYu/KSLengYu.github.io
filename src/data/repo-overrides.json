@@ -1,0 +1,132 @@
+{
+  "username": "KSLengYu",
+  "hiddenRepos": [
+    "KSLengYu.github.io",
+    "CrazyZhang666.github.io",
+    "GTA5OnlineTools",
+    "LY",
+    "NotionNext"
+  ],
+  "overrides": {
+    "SidecarFix-NV": {
+      "order": 1,
+      "featured": true,
+      "category": "kernel",
+      "badge": { "zh": "原创项目", "en": "Original" },
+      "summary": {
+        "zh": "为使用 NullMoth NVIDIA 驱动的黑苹果开启 Apple 随航（Sidecar），有线与无线模式均已实测 60fps 流畅运行。",
+        "en": "Enable wired and wireless Apple Sidecar at 60fps on Hackintosh setups running the NullMoth NVIDIA driver."
+      }
+    },
+    "BtRpaFix-kext": {
+      "order": 2,
+      "featured": true,
+      "category": "kernel",
+      "badge": { "zh": "原创项目", "en": "Original" },
+      "summary": {
+        "zh": "Lilu 内核插件，修复非原生蓝牙芯片在 macOS bluetoothd 中 Apple Watch BLE RPA 与 PHY 等待问题。",
+        "en": "Lilu plugin fixing Apple Watch BLE RPA and PHY wait issues in macOS bluetoothd for non-Apple Bluetooth."
+      }
+    },
+    "Legion5Pro-2025-Hackintosh": {
+      "order": 3,
+      "featured": true,
+      "category": "kernel",
+      "badge": { "zh": "原创项目", "en": "Original" },
+      "summary": {
+        "zh": "Lenovo Legion 5 Pro 2025 (Arrow Lake-HX + RTX 5070 + MT7925) 实验性 macOS 26 OpenCore EFI，打通完整连续互通。",
+        "en": "Experimental OpenCore EFI for Lenovo Legion 5 Pro (2025) on macOS 26 with full Apple Continuity."
+      }
+    },
+    "MacBridge": {
+      "order": 4,
+      "featured": true,
+      "category": "tools",
+      "iconUrl": "https://raw.githubusercontent.com/KSLengYu/MacBridge/main/assets/icon.png",
+      "badge": { "zh": "原创项目", "en": "Original" },
+      "summary": {
+        "zh": "纯用户态 USB-C / USB-A 直连 IP 网桥，借助 WinUSB、CDC-NCM 与 Wintun 打通 Mac 与 Windows 高速直连。",
+        "en": "Pure user-mode USB-C / USB-A direct IP bridge between Mac and Windows via WinUSB, CDC-NCM, and Wintun."
+      }
+    },
+    "OmniFlow": {
+      "order": 5,
+      "featured": true,
+      "category": "tools",
+      "iconUrl": "https://raw.githubusercontent.com/KSLengYu/OmniFlow/main/assets/icon.png",
+      "badge": { "zh": "原创项目", "en": "Original" },
+      "summary": {
+        "zh": "macOS 与 Windows 跨平台协作与工作流工具。",
+        "en": "Cross-platform workflow & bridge utility between macOS and Windows."
+      }
+    },
+    "LegionECMode-kext": {
+      "order": 6,
+      "featured": false,
+      "category": "kernel",
+      "badge": { "zh": "原创项目", "en": "Original" },
+      "summary": {
+        "zh": "面向 Lenovo Legion 笔记本的 macOS 内核扩展，用于读取与切换嵌入式控制器（EC）性能模式。",
+        "en": "macOS kernel extension for reading and switching Lenovo Legion Embedded Controller (EC) performance modes."
+      }
+    },
+    "LiveContainer-SideStore-zh_CN": {
+      "order": 7,
+      "featured": false,
+      "category": "tools",
+      "iconUrl": "https://raw.githubusercontent.com/KSLengYu/LiveContainer-SideStore-zh_CN/main/screenshots/livecontainer_icon.png",
+      "badge": { "zh": "原创项目", "en": "Original" },
+      "summary": {
+        "zh": "LiveContainer + SideStore 简体中文整合版本，一站式解决免越狱 iOS 应用容器化与自签名。",
+        "en": "Simplified Chinese build integrating LiveContainer and SideStore for streamlined iOS sideloading."
+      }
+    },
+    "WTLWireless": {
+      "order": 8,
+      "featured": true,
+      "category": "kernel",
+      "displayName": "WTLWireless (AWDL / AirDrop)",
+      "badge": { "zh": "Fork · 贡献 PR #17", "en": "Fork · PR #17" },
+      "prUrl": "https://github.com/watchthelight-labs/WTLWireless/pull/17",
+      "upstream": {
+        "name": "watchthelight-labs/WTLWireless",
+        "url": "https://github.com/watchthelight-labs/WTLWireless"
+      },
+      "summary": {
+        "zh": "基于 watchthelight-labs/WTLWireless 基座驱动，新增双向 AWDL (awdl0) 与 AirDrop 隔空投送支持（PR #17）。",
+        "en": "Adding bidirectional AWDL (awdl0) and AirDrop support (PR #17) atop the watchthelight-labs/WTLWireless MT7925 base driver."
+      }
+    },
+    "iloader-LS-SS_zh-CN": {
+      "order": 9,
+      "featured": true,
+      "category": "tools",
+      "previewUrl": "https://raw.githubusercontent.com/KSLengYu/iloader-LS-SS_zh-CN/main/assets/preview.png",
+      "badge": { "zh": "本地化修改版", "en": "Localized Fork" },
+      "summary": {
+        "zh": "基于上游 iloader 的中文修改版：内置 SideStore / LiveContainer 入口、分离导出配对文件并减少钥匙串弹窗。",
+        "en": "Localized iloader fork with Chinese SideStore / LiveContainer integration and local encrypted pairing export."
+      }
+    },
+    "SideStore-zh_CN": {
+      "order": 10,
+      "featured": false,
+      "category": "tools",
+      "badge": { "zh": "本地化修改版", "en": "Localized Fork" },
+      "summary": {
+        "zh": "自用 SideStore 简体中文版，支持应用内中英文切换。",
+        "en": "Simplified Chinese SideStore build with in-app Chinese/English language switching."
+      }
+    },
+    "nvenc": {
+      "order": 11,
+      "featured": false,
+      "category": "kernel",
+      "badge": { "zh": "Fork", "en": "Fork" },
+      "summary": {
+        "zh": "macOS 下针对 NVIDIA RTX 40 (Ada) 与 GTX 1650 (TU117) 的硬件视频编解码驱动研究与适配。",
+        "en": "Hardware video encoders and decoders for macOS on NVIDIA RTX 40 (Ada) and GTX 1650 (TU117) GPUs."
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "kslengyu-github-io",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "sync": "node scripts/sync-github.mjs && node scripts/generate-og.mjs",
+    "sync:cache": "node scripts/sync-github.mjs --cache && node scripts/generate-og.mjs",
+    "build": "astro build && node scripts/check-links.mjs",
+    "check:links": "node scripts/check-links.mjs",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.12",
+    "astro": "^5.7.0"
+  }
+}

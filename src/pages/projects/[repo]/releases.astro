@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import RepoHeader from '../../../components/RepoHeader.astro';
+import Icon from '../../../components/Icon.astro';
+import { REPOS, formatBytes, formatShortDate, type SyncedRepo } from '../../../data/projects';
+
+export function getStaticPaths() {
+  return REPOS.map((repo) => ({
+    params: { repo: repo.name },
+    props: { repo },
+  }));
+}
+
+interface Props {
+  repo: SyncedRepo;
+}
+
+const { repo } = Astro.props;
+---
+
+<BaseLayout
+  title={`${repo.displayName} Releases`}
+  description={`${repo.displayName} releases and downloads`}
+  ogImage={`/og/${repo.name}.png`}
+>
+  <div class="wrap-grid" style="padding-bottom: 48px;">
+    <RepoHeader repo={repo} activeTab="releases" />
+
+    {repo.releases.length > 0 ? (
+      <div class="release-list">
+        {repo.releases.map((rel) => (
+          <section class="panel release-card">
+            <div class="release-head">
+              <div>
+                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                  <span class="tag tag-accent tabular">{rel.tag}</span>
+                  {rel.prerelease && (
+                    <span class="tag">Pre-release</span>
+                  )}
+                  <span class="tabular" style="font-size: 13px; color: var(--text-3);">
+                    {formatShortDate(rel.publishedAt)}
+                  </span>
+                </div>
+                <h2 class="release-title">{rel.name}</h2>
+              </div>
+
+              <a
+                class="section-link"
+                href={rel.htmlUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>GitHub</span>
+                <Icon name="arrow-up-right" size={15} />
+              </a>
+            </div>
+
+            {rel.bodyHtml && (
+              <div class="release-body readme-prose" set:html={rel.bodyHtml} />
+            )}
+
+            {rel.assets.length > 0 && (
+              <div class="release-assets">
+                <div class="release-assets-label">
+                  <span data-i18n="zh">附件下载</span>
+                  <span data-i18n="en">Assets</span>
+                </div>
+                <div class="panel release-assets-box">
+                  {rel.assets.map((asset) => (
+                    <a class="panel-row" href={asset.downloadUrl} target="_blank" rel="noopener noreferrer">
+                      <div class="panel-row-main" style="display: flex; align-items: center; gap: 10px;">
+                        <Icon name="download" size={16} />
+                        <span class="release-asset-name">{asset.name}</span>
+                      </div>
+                      <div class="panel-row-meta tabular">
+                        <span>{formatBytes(asset.size)}</span>
+                        <span class="hide-sm">{asset.downloadCount} downloads</span>
+                      </div>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
+          </section>
+        ))}
+      </div>
+    ) : (
+      <div class="panel repo-doc-panel">
+        <div class="repo-empty">
+          <p data-i18n="zh">该仓库暂未发布 Release 版本，可以前往 GitHub 查看最新提交记录。</p>
+          <p data-i18n="en">No published releases yet. Check recent commits on GitHub.</p>
+          <div style="margin-top: 16px;">
+            <a class="btn btn-secondary" href={repo.repoUrl} target="_blank" rel="noopener noreferrer">
+              <Icon name="github" size={16} />
+              <span data-i18n="zh">查看 GitHub 提交</span>
+              <span data-i18n="en">View on GitHub</span>
+              <Icon name="arrow-up-right" size={15} />
+            </a>
+          </div>
+        </div>
+      </div>
+    )}
+  </div>
+</BaseLayout>

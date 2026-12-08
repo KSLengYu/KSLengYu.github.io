@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import { getAllPosts } from '../../data/posts';
+
+const posts = await getAllPosts();
+
+const formatDate = (date: Date) => date.toISOString().slice(0, 10);
+---
+
+<BaseLayout title="Blog" description="Technical notes on macOS kernel extensions, Bluetooth debugging, and engineering.">
+  <section class="wrap-read hero" style="padding-bottom: 24px;">
+    <h1 class="hero-title">
+      <span data-i18n="zh">技术文章</span>
+      <span data-i18n="en">Writing</span>
+    </h1>
+    <p class="hero-sub">
+      <span data-i18n="zh">记录内核调试思路、硬件驱动实现细节以及平时折腾工具的笔记。</span>
+      <span data-i18n="en">Notes on macOS kernel debugging, wireless hardware bring-up, and engineering experiments.</span>
+    </p>
+  </section>
+
+  <section class="wrap-read section" style="padding-top: 8px;">
+    {posts.length > 0 ? (
+      <>
+        <div class="section-head">
+          <div class="seg" role="group" aria-label="Filter posts" data-filter-group="posts">
+            <button type="button" class="active" data-filter="all">
+              <span data-i18n="zh">全部</span>
+              <span data-i18n="en">All</span>
+            </button>
+            <button type="button" data-filter="kernel">
+              <span data-i18n="zh">内核与驱动</span>
+              <span data-i18n="en">Kernel</span>
+            </button>
+            <button type="button" data-filter="notes">
+              <span data-i18n="zh">随笔</span>
+              <span data-i18n="en">Notes</span>
+            </button>
+          </div>
+
+          <a class="section-link" href="/rss.xml">
+            <Icon name="rss" size={15} />
+            <span>RSS</span>
+          </a>
+        </div>
+
+        <div class="panel" id="blog-list-panel">
+          {posts.map((post) => (
+            <a class="panel-row" href={`/blog/${post.id}/`} data-category={post.data.category}>
+              <div class="panel-row-main">
+                <h2 class="panel-row-title">
+                  <span data-i18n="zh">{post.data.title}</span>
+                  <span data-i18n="en">{post.data.titleEn}</span>
+                </h2>
+                <p class="panel-row-desc">
+                  <span data-i18n="zh">{post.data.summary}</span>
+                  <span data-i18n="en">{post.data.summaryEn}</span>
+                </p>
+              </div>
+              <div class="panel-row-meta tabular">
+                <span class="hide-sm">{post.data.readingMinutes} min</span>
+                <span>{formatDate(post.data.date)}</span>
+                <Icon name="chevron-right" size={16} />
+              </div>
+            </a>
+          ))}
+        </div>
+      </>
+    ) : (
+      <div class="panel repo-doc-panel">
+        <div class="repo-empty">
+          <p data-i18n="zh">还没有发布文章。以后往 <code>src/content/posts/</code> 放入 Markdown 文件就会自动展示在这里。</p>
+          <p data-i18n="en">No posts published yet. Add Markdown files to <code>src/content/posts/</code> whenever you are ready to write.</p>
+        </div>
+      </div>
+    )}
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const seg = document.querySelector('[data-filter-group="posts"]');
+    const panel = document.getElementById('blog-list-panel');
+    if (!seg || !panel) return;
+
+    seg.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-filter]');
+      if (!btn) return;
+      const filter = btn.getAttribute('data-filter');
+      seg.querySelectorAll('button').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      panel.querySelectorAll('[data-category]').forEach((row) => {
+        const match = filter === 'all' || row.getAttribute('data-category') === filter;
+        row.style.display = match ? 'flex' : 'none';
+      });
+    });
+  })();
+</script>

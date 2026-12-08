@@ -1,0 +1,63 @@
+---
+import Icon from './Icon.astro';
+---
+
+<div class="sheet-backdrop" id="lightbox-backdrop" aria-hidden="true">
+  <div class="sheet lightbox-sheet" role="dialog" aria-modal="true" aria-labelledby="lb-caption">
+    <div class="sheet-head" style="margin-bottom: 12px;">
+      <span id="lb-caption" style="font-size: 14px; font-weight: 600; color: var(--text);">Preview</span>
+      <button type="button" class="icon-btn" id="lb-close" aria-label="Close preview">
+        <Icon name="x" size={18} />
+      </button>
+    </div>
+    <img id="lb-img" class="lightbox-img" src="" alt="" />
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    const backdrop = document.getElementById('lightbox-backdrop');
+    const img = document.getElementById('lb-img');
+    const caption = document.getElementById('lb-caption');
+    const closeBtn = document.getElementById('lb-close');
+    let lastTrigger = null;
+
+    const close = () => {
+      if (!backdrop) return;
+      backdrop.classList.remove('open');
+      backdrop.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      if (lastTrigger && typeof lastTrigger.focus === 'function') {
+        lastTrigger.focus();
+      }
+    };
+
+    document.addEventListener('click', (e) => {
+      const trigger = e.target.closest('[data-lightbox-src]');
+      if (!trigger || !backdrop || !img) return;
+      e.preventDefault();
+      lastTrigger = trigger;
+      const src = trigger.getAttribute('data-lightbox-src') || '';
+      const alt = trigger.getAttribute('data-lightbox-alt') || '';
+      img.src = src;
+      img.alt = alt;
+      if (caption) caption.textContent = alt || 'Preview';
+      backdrop.classList.add('open');
+      backdrop.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      if (closeBtn) closeBtn.focus();
+    });
+
+    if (closeBtn) closeBtn.addEventListener('click', close);
+    if (backdrop) {
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) close();
+      });
+    }
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && backdrop && backdrop.classList.contains('open')) {
+        close();
+      }
+    });
+  })();
+</script>

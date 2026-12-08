@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import { render } from 'astro:content';
+import { getAllPosts } from '../../data/posts';
+
+export async function getStaticPaths() {
+  const posts = await getAllPosts();
+
+  return posts.map((post, index) => ({
+    params: { slug: post.id },
+    props: {
+      post,
+      prevPost: index < posts.length - 1 ? posts[index + 1] : null,
+      nextPost: index > 0 ? posts[index - 1] : null,
+    },
+  }));
+}
+
+const { post, prevPost, nextPost } = Astro.props;
+const { Content } = await render(post);
+const formatDate = (date: Date) => date.toISOString().slice(0, 10);
+---
+
+<BaseLayout title={post.data.title} description={post.data.summary}>
+  <article class="wrap-read">
+    <header class="article-header">
+      <a class="section-link" href="/blog/" style="padding-left: 0;">
+        <Icon name="arrow-left" size={15} />
+        <span data-i18n="zh">返回文章列表</span>
+        <span data-i18n="en">Back to Blog</span>
+      </a>
+
+      <h1 class="article-title">
+        <span data-i18n="zh">{post.data.title}</span>
+        <span data-i18n="en">{post.data.titleEn}</span>
+      </h1>
+
+      <div class="article-meta tabular">
+        <span>{formatDate(post.data.date)}</span>
+        <span>·</span>
+        <span>{post.data.readingMinutes} min read</span>
+        {post.data.tags.map((tag: string) => (
+          <span class="tag">{tag}</span>
+        ))}
+      </div>
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    {(prevPost || nextPost) && (
+      <section style="padding-bottom: 32px;">
+        <div class="panel">
+          {nextPost && (
+            <a class="panel-row" href={`/blog/${nextPost.id}/`}>
+              <div class="panel-row-main">
+                <div style="font-size: 12px; color: var(--text-3);">
+                  <span data-i18n="zh">上一篇</span>
+                  <span data-i18n="en">Newer</span>
+                </div>
+                <div class="panel-row-title" style="margin-top: 2px;">
+                  <span data-i18n="zh">{nextPost.data.title}</span>
+                  <span data-i18n="en">{nextPost.data.titleEn}</span>
+                </div>
+              </div>
+              <Icon name="chevron-right" size={16} />
+            </a>
+          )}
+          {prevPost && (
+            <a class="panel-row" href={`/blog/${prevPost.id}/`}>
+              <div class="panel-row-main">
+                <div style="font-size: 12px; color: var(--text-3);">
+                  <span data-i18n="zh">下一篇</span>
+                  <span data-i18n="en">Older</span>
+                </div>
+                <div class="panel-row-title" style="margin-top: 2px;">
+                  <span data-i18n="zh">{prevPost.data.title}</span>
+                  <span data-i18n="en">{prevPost.data.titleEn}</span>
+                </div>
+              </div>
+              <Icon name="chevron-right" size={16} />
+            </a>
+          )}
+        </div>
+      </section>
+    )}
+  </article>
+</BaseLayout>

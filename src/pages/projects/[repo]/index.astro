@@ -1,0 +1,148 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import RepoHeader from '../../../components/RepoHeader.astro';
+import { REPOS, type SyncedRepo } from '../../../data/projects';
+
+export function getStaticPaths() {
+  return REPOS.map((repo) => ({
+    params: { repo: repo.name },
+    props: { repo },
+  }));
+}
+
+interface Props {
+  repo: SyncedRepo;
+}
+
+const { repo } = Astro.props;
+---
+
+<BaseLayout
+  title={repo.displayName}
+  description={repo.summary.zh}
+  ogImage={`/og/${repo.name}.png`}
+>
+  <div class="wrap-grid" style="padding-bottom: 48px;">
+    <RepoHeader repo={repo} activeTab="readme" />
+
+    <div class="repo-doc-layout" id="repo-doc-layout">
+      <article class="panel repo-doc-panel">
+        {repo.readmeHtml ? (
+          <div class="readme-prose" id="readme-prose" set:html={repo.readmeHtml} />
+        ) : (
+          <div class="repo-empty">
+            <p data-i18n="zh">该仓库暂未提供 README 文档，可直接前往 GitHub 查看源码。</p>
+            <p data-i18n="en">No README found for this repository. View the source directly on GitHub.</p>
+          </div>
+        )}
+      </article>
+
+      <aside class="repo-toc" id="repo-toc" aria-label="On this page" style="display: none;">
+        <div class="repo-toc-title">
+          <span data-i18n="zh">目录</span>
+          <span data-i18n="en">On this page</span>
+        </div>
+        <nav class="repo-toc-list" id="repo-toc-list"></nav>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const prose = document.getElementById('readme-prose');
+    if (!prose) return;
+
+    // 1. Build sticky TOC if >= 3 headings exist (auto-assign slug ids when GitHub strips them)
+    const layout = document.getElementById('repo-doc-layout');
+    const toc = document.getElementById('repo-toc');
+    const tocList = document.getElementById('repo-toc-list');
+    const headings = Array.from(prose.querySelectorAll('h2, h3'));
+    const seenIds = new Set();
+
+    headings.forEach((h, i) => {
+      if (!h.id) {
+        let slug = (h.textContent || '')
+          .trim()
+          .toLowerCase()
+          .replace(/[^\p{L}\p{N}\s-]/gu, '')
+          .replace(/\s+/g, '-')
+          .replace(/-+/g, '-') || `section-${i + 1}`;
+        let unique = slug;
+        let k = 2;
+        while (seenIds.has(unique) || document.getElementById(unique)) {
+          unique = `${slug}-${k++}`;
+        }
+        h.id = unique;
+      }
+      seenIds.add(h.id);
+    });
+
+    if (toc && tocList && layout && headings.length >= 3) {
+      const links = [];
+      headings.forEach((h) => {
+        const text = (h.textContent || '').trim();
+        if (!text) return;
+        const a = document.createElement('a');
+        a.href = `#${h.id}`;
+        a.textContent = text;
+        a.className = h.tagName === 'H3' ? 'repo-toc-link is-sub' : 'repo-toc-link';
+        tocList.appendChild(a);
+        links.push({ id: h.id, el: a, target: h });
+      });
+
+      if (links.length >= 3) {
+        toc.style.display = '';
+        layout.classList.add('has-toc');
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                links.forEach((l) => l.el.classList.toggle('is-active', l.id === entry.target.id));
+              }
+            });
+          },
+          { rootMargin: '-84px 0px -70% 0px', threshold: 0 }
+        );
+
+        links.forEach((l) => observer.observe(l.target));
+      }
+    }
+
+    // 2. Inject copy button on every <pre> code block
+    prose.querySelectorAll('pre').forEach((pre) => {
+      if (pre.parentElement && pre.parentElement.classList.contains('code-block-wrap')) return;
+      const wrap = document.createElement('div');
+      wrap.className = 'code-block-wrap';
+      pre.parentNode.insertBefore(wrap, pre);
+      wrap.appendChild(pre);
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'code-copy-btn';
+      btn.setAttribute('aria-label', 'Copy code');
+      btn.textContent = document.documentElement.getAttribute('data-lang') === 'en' ? 'Copy' : '复制';
+
+      let timer = null;
+      btn.addEventListener('click', async () => {
+        const text = pre.innerText || pre.textContent || '';
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          return;
+        }
+        const isEn = document.documentElement.getAttribute('data-lang') === 'en';
+        btn.textContent = isEn ? 'Copied' : '已复制';
+        btn.classList.add('is-copied');
+        if (timer) clearTimeout(timer);
+        timer = setTimeout(() => {
+          btn.textContent = document.documentElement.getAttribute('data-lang') === 'en' ? 'Copy' : '复制';
+          btn.classList.remove('is-copied');
+        }, 1600);
+      });
+
+      wrap.appendChild(btn);
+    });
+  })();
+</script>

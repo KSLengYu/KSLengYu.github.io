@@ -1,0 +1,103 @@
+---
+import Icon from './Icon.astro';
+import { formatShortDate, type SyncedRepo } from '../data/projects';
+
+interface Props {
+  repo: SyncedRepo;
+  activeTab: 'readme' | 'releases';
+}
+
+const { repo, activeTab } = Astro.props;
+---
+
+<header class="repo-header">
+  <a class="section-link" href="/projects/" style="padding-left: 0;">
+    <Icon name="arrow-left" size={15} />
+    <span data-i18n="zh">返回全部项目</span>
+    <span data-i18n="en">All Projects</span>
+  </a>
+
+  <div class="repo-title-row">
+    <h1 class="repo-title">{repo.displayName}</h1>
+    <div class="repo-badges">
+      <span class="card-lang">{repo.language}</span>
+      <span class={repo.badge.en === 'Original' ? 'tag tag-accent' : 'tag'}>
+        <span data-i18n="zh">{repo.badge.zh}</span>
+        <span data-i18n="en">{repo.badge.en}</span>
+      </span>
+      {repo.latestRelease && (
+        <span class="tag tabular">{repo.latestRelease}</span>
+      )}
+      {repo.license && (
+        <span class="tag tabular">{repo.license}</span>
+      )}
+    </div>
+  </div>
+
+  <p class="repo-summary">
+    <span data-i18n="zh">{repo.summary.zh}</span>
+    <span data-i18n="en">{repo.summary.en}</span>
+  </p>
+
+  <div class="repo-meta-strip tabular">
+    <span class="repo-meta-item">
+      <Icon name="star" size={14} />
+      <span>{repo.stars}</span>
+    </span>
+    <span>·</span>
+    <span>
+      <span data-i18n="zh">更新于 </span>
+      <span data-i18n="en">Updated </span>
+      {formatShortDate(repo.pushedAt)}
+    </span>
+    {repo.upstream && (
+      <>
+        <span>·</span>
+        <span class="repo-upstream-inline">
+          <span data-i18n="zh">上游：</span>
+          <span data-i18n="en">Upstream: </span>
+          <a href={repo.upstream.url} target="_blank" rel="noopener noreferrer">{repo.upstream.name}</a>
+        </span>
+      </>
+    )}
+  </div>
+
+  <div class="repo-toolbar">
+    <div class="seg" role="tablist" aria-label="Repository views">
+      <a
+        href={`/projects/${repo.name}/`}
+        class={activeTab === 'readme' ? 'seg-link active' : 'seg-link'}
+        role="tab"
+        aria-selected={activeTab === 'readme' ? 'true' : 'false'}
+      >
+        <Icon name="book" size={15} />
+        <span>README</span>
+      </a>
+      <a
+        href={`/projects/${repo.name}/releases/`}
+        class={activeTab === 'releases' ? 'seg-link active' : 'seg-link'}
+        role="tab"
+        aria-selected={activeTab === 'releases' ? 'true' : 'false'}
+      >
+        <Icon name="tag" size={15} />
+        <span class="tabular">Releases ({repo.releases.length})</span>
+      </a>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+      {repo.prUrl && (
+        <a class="btn btn-secondary" href={repo.prUrl} target="_blank" rel="noopener noreferrer">
+          <span data-i18n="zh">查看 PR #17</span>
+          <span data-i18n="en">View PR #17</span>
+          <Icon name="arrow-up-right" size={15} />
+        </a>
+      )}
+      <a class="btn btn-primary" href={repo.repoUrl} target="_blank" rel="noopener noreferrer">
+        <Icon name="github" size={16} />
+        <span data-i18n="zh">GitHub 仓库</span>
+        <span data-i18n="en">GitHub Repo</span>
+        <Icon name="arrow-up-right" size={15} />
+      </a>
+    </div>
+  </div>
+</header>

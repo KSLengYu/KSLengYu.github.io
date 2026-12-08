@@ -1,0 +1,194 @@
+---
+import Icon from './Icon.astro';
+import LeenttcLogo from './LeenttcLogo.astro';
+import { SITE } from '../data/site';
+import { getAllPosts } from '../data/posts';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+const hasPosts = (await getAllPosts()).length > 0;
+
+const navItems = [
+  { href: '/', zh: '首页', en: 'Home', match: (p: string) => p === '/' },
+  { href: '/projects/', zh: '项目', en: 'Projects', match: (p: string) => p.startsWith('/projects') },
+  ...(hasPosts
+    ? [{ href: '/blog/', zh: '文章', en: 'Blog', match: (p: string) => p.startsWith('/blog') }]
+    : []),
+];
+---
+
+<header class="nav" id="site-nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="/" aria-label="LEENTTC Home">
+      <LeenttcLogo />
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      {navItems.map((item) => (
+        <a
+          class="nav-link"
+          href={item.href}
+          aria-current={item.match(currentPath) ? 'page' : undefined}
+        >
+          <span data-i18n="zh">{item.zh}</span>
+          <span data-i18n="en">{item.en}</span>
+        </a>
+      ))}
+    </nav>
+
+    <div class="nav-actions">
+      <button
+        type="button"
+        class="search-trigger"
+        data-search-open
+        aria-label="Search"
+        title="Search (⌘K)"
+      >
+        <Icon name="search" size={16} />
+        <kbd class="kbd-hint hide-sm">⌘K</kbd>
+      </button>
+
+      <div class="seg seg--compact" role="group" aria-label="Language toggle" data-lang-toggle data-sliding-seg>
+        <button type="button" data-lang-btn="zh">中</button>
+        <button type="button" data-lang-btn="en">EN</button>
+      </div>
+
+      <button
+        type="button"
+        class="icon-btn"
+        id="theme-toggle"
+        aria-label="Toggle color theme"
+        title="Theme"
+      >
+        <span class="theme-icon-sun" style="display: none;"><Icon name="sun" size={18} /></span>
+        <span class="theme-icon-moon"><Icon name="moon" size={18} /></span>
+      </button>
+
+      <button
+        type="button"
+        class="icon-btn nav-mobile-btn"
+        id="mobile-menu-open"
+        aria-label="Open menu"
+        aria-expanded="false"
+      >
+        <Icon name="menu" size={20} />
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="sheet-backdrop mobile-nav-backdrop" id="mobile-nav-backdrop" aria-hidden="true">
+  <div class="sheet mobile-nav-sheet" role="dialog" aria-modal="true" aria-label="Navigation">
+    <div class="sheet-head">
+      <span style="font-size: 16px; font-weight: 600;">
+        <span data-i18n="zh">导航</span>
+        <span data-i18n="en">Menu</span>
+      </span>
+      <button type="button" class="icon-btn" id="mobile-menu-close" aria-label="Close menu">
+        <Icon name="x" size={18} />
+      </button>
+    </div>
+    <div class="mobile-nav-links">
+      {navItems.map((item) => (
+        <a class="mobile-nav-link" href={item.href}>
+          <span data-i18n="zh">{item.zh}</span>
+          <span data-i18n="en">{item.en}</span>
+          <Icon name="chevron-right" size={16} />
+        </a>
+      ))}
+      <a class="mobile-nav-link" href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">
+        <span>GitHub (@{SITE.handle})</span>
+        <Icon name="arrow-up-right" size={16} />
+      </a>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    const nav = document.getElementById('site-nav');
+    const onScroll = () => {
+      if (nav) nav.classList.toggle('scrolled', window.scrollY > 8);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    const updateLangButtons = (lang) => {
+      document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-lang-btn') === lang);
+      });
+    };
+
+    const setLang = (lang) => {
+      document.documentElement.setAttribute('data-lang', lang);
+      document.documentElement.setAttribute('lang', lang === 'en' ? 'en' : 'zh-CN');
+      const titleEl = document.querySelector('title');
+      if (titleEl) {
+        const nextTitle = titleEl.getAttribute(lang === 'en' ? 'data-title-en' : 'data-title-zh');
+        if (nextTitle) document.title = nextTitle;
+      }
+      try { localStorage.setItem('site-lang', lang); } catch {}
+      updateLangButtons(lang);
+      requestAnimationFrame(() => window.dispatchEvent(new CustomEvent('site:layoutchange')));
+    };
+
+    updateLangButtons(document.documentElement.getAttribute('data-lang') || 'zh');
+
+    document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const next = btn.getAttribute('data-lang-btn');
+        if (next === 'zh' || next === 'en') setLang(next);
+      });
+    });
+
+    const themeBtn = document.getElementById('theme-toggle');
+    const syncThemeIcons = (theme) => {
+      if (!themeBtn) return;
+      const sun = themeBtn.querySelector('.theme-icon-sun');
+      const moon = themeBtn.querySelector('.theme-icon-moon');
+      if (sun && moon) {
+        sun.style.display = theme === 'dark' ? 'inline-flex' : 'none';
+        moon.style.display = theme === 'dark' ? 'none' : 'inline-flex';
+      }
+    };
+
+    syncThemeIcons(document.documentElement.getAttribute('data-theme') || 'light');
+
+    if (themeBtn) {
+      themeBtn.addEventListener('click', () => {
+        const curr = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        const next = curr === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('site-theme', next); } catch {}
+        syncThemeIcons(next);
+      });
+    }
+
+    const backdrop = document.getElementById('mobile-nav-backdrop');
+    const openBtn = document.getElementById('mobile-menu-open');
+    const closeBtn = document.getElementById('mobile-menu-close');
+
+    const toggleMenu = (open) => {
+      if (!backdrop || !openBtn) return;
+      backdrop.classList.toggle('open', open);
+      backdrop.setAttribute('aria-hidden', open ? 'false' : 'true');
+      openBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+
+    if (openBtn) openBtn.addEventListener('click', () => toggleMenu(true));
+    if (closeBtn) closeBtn.addEventListener('click', () => toggleMenu(false));
+    if (backdrop) {
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) toggleMenu(false);
+      });
+    }
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && backdrop && backdrop.classList.contains('open')) {
+        toggleMenu(false);
+      }
+    });
+  })();
+</script>

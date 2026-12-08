@@ -1,0 +1,407 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { SITE, SOCIALS, DEVICES, FOCUS_AREAS } from '../data/site';
+import { FEATURED_REPOS, REPOS, SYNCED_AT, formatShortDate } from '../data/projects';
+import { getAllPosts } from '../data/posts';
+
+const posts = (await getAllPosts()).slice(0, 4);
+
+const formatDate = (date: Date) => date.toISOString().slice(0, 10);
+
+const featuredOrder = [
+  'SidecarFix-NV',
+  'BtRpaFix-kext',
+  'Legion5Pro-2025-Hackintosh',
+  'MacBridge',
+  'WTLWireless',
+  'OmniFlow',
+];
+const featuredMap = new Map(FEATURED_REPOS.map((r) => [r.name, r]));
+const homeProjects = featuredOrder
+  .map((n) => featuredMap.get(n))
+  .filter((r): r is NonNullable<typeof r> => Boolean(r));
+---
+
+<BaseLayout>
+  <!-- Profile Hero (Left: Avatar + Bio + Devices | Right: Social Accounts) -->
+  <section class="wrap-grid hero">
+    <div class="hero-profile hero-profile--top">
+      <div>
+        <div class="profile-head">
+          <img
+            class="profile-avatar"
+            src={SITE.avatarUrl}
+            alt={`${SITE.name.zh} (${SITE.handle})`}
+            width="128"
+            height="128"
+            fetchpriority="high"
+            decoding="async"
+          />
+          <div class="profile-title-wrap">
+            <h1 class="hero-title">
+              <span data-i18n="zh">{SITE.name.zh}</span>
+              <span data-i18n="en">{SITE.name.en}</span>
+            </h1>
+
+            <div class="profile-handle">@{SITE.handle}</div>
+          </div>
+        </div>
+
+        <p class="hero-sub">
+          <span data-i18n="zh">{SITE.heroBio.zh}</span>
+          <span data-i18n="en">{SITE.heroBio.en}</span>
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/projects/">
+            <span data-i18n="zh">全部 {REPOS.length} 个项目</span>
+            <span data-i18n="en">All {REPOS.length} Projects</span>
+            <Icon name="chevron-right" size={16} />
+          </a>
+        </div>
+      </div>
+
+      <!-- Social Accounts Unified Panel -->
+      <aside class="panel" aria-label="Social accounts">
+        <div class="social-card-head">
+          <span>
+            <span data-i18n="zh">社交账号与联系</span>
+            <span data-i18n="en">Connect & Socials</span>
+          </span>
+          <span class="tabular">04</span>
+        </div>
+
+        {SOCIALS.map((item) => (
+          <div class="social-row">
+            <a
+              class="social-row-link"
+              href={item.href}
+              target={item.id === 'email' ? undefined : '_blank'}
+              rel={item.id === 'email' ? undefined : 'noopener noreferrer'}
+            >
+              <span class="social-icon">
+                <Icon name={item.icon} size={19} />
+              </span>
+              <span class="social-meta">
+                <span class="social-label">
+                  <span data-i18n="zh">{item.label.zh}</span>
+                  <span data-i18n="en">{item.label.en}</span>
+                </span>
+                <span class="social-handle">{item.handle}</span>
+              </span>
+            </a>
+
+            <div class="social-trailing">
+              {item.copyValue ? (
+                <button
+                  type="button"
+                  class="copy-pill"
+                  data-copy-email={item.copyValue}
+                  aria-label="Copy email address"
+                >
+                  <span class="copy-state copy-state--default">
+                    <Icon name="copy" size={14} />
+                    <span data-i18n="zh">复制</span>
+                    <span data-i18n="en">Copy</span>
+                  </span>
+                  <span class="copy-state copy-state--done">
+                    <Icon name="check" size={14} />
+                    <span data-i18n="zh">已复制</span>
+                    <span data-i18n="en">Copied</span>
+                  </span>
+                </button>
+              ) : (
+                <a
+                  class="icon-btn"
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={item.label.en}
+                >
+                  <Icon name="arrow-up-right" size={16} />
+                </a>
+              )}
+            </div>
+          </div>
+        ))}
+      </aside>
+    </div>
+
+    <!-- Device Lineup Unified Panel -->
+    <div class="panel device-panel reveal" style="--reveal-delay: 40ms;" aria-label="My devices">
+      <div class="social-card-head">
+        <span>
+          <span data-i18n="zh">主力设备清单</span>
+          <span data-i18n="en">Device Lineup</span>
+        </span>
+        <span class="tabular">05</span>
+      </div>
+
+      <div class="device-grid">
+        {DEVICES.map((device) => (
+          <div class="device-item">
+            <span class="device-icon">
+              <Icon name={device.icon} size={19} />
+            </span>
+            <div class="device-main">
+              <div class="device-name">{device.name}</div>
+              {device.spec && <div class="device-spec">{device.spec}</div>}
+            </div>
+            <span class={device.dualBoot ? 'tag tag-accent tabular' : 'tag tabular'}>
+              {device.os}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Projects (12-column Apple Keynote Bento Grid) -->
+  <section class="wrap-grid section">
+    <div class="section-head">
+      <h2 class="section-title">
+        <span data-i18n="zh">精选项目</span>
+        <span data-i18n="en">Selected Projects</span>
+      </h2>
+
+      <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+        <div class="seg" role="group" aria-label="Filter projects" data-filter-group="projects" data-sliding-seg>
+          <button type="button" class="active" data-filter="all">
+            <span data-i18n="zh">全部</span>
+            <span data-i18n="en">All</span>
+          </button>
+          <button type="button" data-filter="kernel">
+            <span data-i18n="zh">macOS 驱动</span>
+            <span data-i18n="en">Kernel</span>
+          </button>
+          <button type="button" data-filter="tools">
+            <span data-i18n="zh">实用工具</span>
+            <span data-i18n="en">Tools</span>
+          </button>
+        </div>
+
+        <a class="section-link" href="/projects/">
+          <span data-i18n="zh">全部 {REPOS.length} 个</span>
+          <span data-i18n="en">View all {REPOS.length}</span>
+          <Icon name="chevron-right" size={15} />
+        </a>
+      </div>
+    </div>
+
+    <div class="card-grid" id="home-project-grid">
+      {homeProjects.map((project, idx) => (
+        <article
+          class="card reveal"
+          style={`--reveal-delay: ${Math.min(idx, 5) * 45}ms;`}
+          data-category={project.category}
+          data-glint
+        >
+          <div>
+            <div class="card-top">
+              <div style="display: flex; align-items: center; gap: 10px;">
+                {project.iconUrl && (
+                  <img
+                    class="app-icon-tile"
+                    src={project.iconUrl}
+                    alt={project.displayName}
+                    width="36"
+                    height="36"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                )}
+                <span class="card-lang">{project.language}</span>
+              </div>
+              <span class={project.badge.en === 'Original' ? 'tag tag-accent' : 'tag'}>
+                <span data-i18n="zh">{project.badge.zh}</span>
+                <span data-i18n="en">{project.badge.en}</span>
+              </span>
+            </div>
+
+            <h3 class="card-title">
+              <a href={`/projects/${project.name}/`} style="text-decoration: none;">
+                {project.displayName}
+              </a>
+            </h3>
+
+            <p class="card-desc">
+              <span data-i18n="zh">{project.summary.zh}</span>
+              <span data-i18n="en">{project.summary.en}</span>
+            </p>
+
+            <div class="card-meta-strip tabular">
+              <span class="card-meta-item">
+                <Icon name="star" size={13} />
+                <span>{project.stars}</span>
+              </span>
+              {project.latestRelease && (
+                <span>· {project.latestRelease}</span>
+              )}
+              <span>· {formatShortDate(project.pushedAt)}</span>
+            </div>
+          </div>
+
+          <div class="card-actions">
+            <a class="card-btn" href={`/projects/${project.name}/`}>
+              <span data-i18n="zh">文档与详情</span>
+              <span data-i18n="en">Read Docs</span>
+              <Icon name="chevron-right" size={15} />
+            </a>
+
+            <div style="display: flex; align-items: center; gap: 12px;">
+              {project.releases.length > 0 && (
+                <a class="card-repo-link" href={`/projects/${project.name}/releases/`}>
+                  <span>Releases</span>
+                </a>
+              )}
+              <a
+                class="card-repo-link"
+                href={project.prUrl || project.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>{project.prUrl ? 'PR #17' : 'GitHub'}</span>
+                <Icon name="arrow-up-right" size={15} />
+              </a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Latest Blog Posts (shown automatically once posts exist) -->
+  {posts.length > 0 && (
+    <section class="wrap-grid section reveal">
+      <div class="section-head">
+        <h2 class="section-title">
+          <span data-i18n="zh">近期文章</span>
+          <span data-i18n="en">Recent Writing</span>
+        </h2>
+        <a class="section-link" href="/blog/">
+          <span data-i18n="zh">全部文章</span>
+          <span data-i18n="en">All posts</span>
+          <Icon name="chevron-right" size={15} />
+        </a>
+      </div>
+
+      <div class="panel">
+        {posts.map((post) => (
+          <a class="panel-row" href={`/blog/${post.id}/`}>
+            <div class="panel-row-main">
+              <h3 class="panel-row-title">
+                <span data-i18n="zh">{post.data.title}</span>
+                <span data-i18n="en">{post.data.titleEn}</span>
+              </h3>
+              <p class="panel-row-desc">
+                <span data-i18n="zh">{post.data.summary}</span>
+                <span data-i18n="en">{post.data.summaryEn}</span>
+              </p>
+            </div>
+
+            <div class="panel-row-meta tabular">
+              <span class="tag hide-sm">{post.data.tags[0]}</span>
+              <span>{formatDate(post.data.date)}</span>
+              <Icon name="chevron-right" size={16} />
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <!-- About & Focus Areas (Unified Panel + Hairlines) -->
+  <section class="wrap-grid section reveal">
+    <div class="section-head">
+      <h2 class="section-title">
+        <span data-i18n="zh">专注方向</span>
+        <span data-i18n="en">Focus Areas</span>
+      </h2>
+    </div>
+
+    <div class="panel panel-grid-2">
+      {FOCUS_AREAS.map((area) => (
+        <div class="panel-cell">
+          <div class="panel-cell-label tabular">
+            <span data-i18n="zh">{area.label.zh}</span>
+            <span data-i18n="en">{area.label.en}</span>
+          </div>
+          <h3 class="panel-cell-title">
+            <span data-i18n="zh">{area.title.zh}</span>
+            <span data-i18n="en">{area.title.en}</span>
+          </h3>
+          <p class="panel-cell-desc">
+            <span data-i18n="zh">{area.desc.zh}</span>
+            <span data-i18n="en">{area.desc.en}</span>
+          </p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Compact Sync Status Strip -->
+  <section class="wrap-grid section reveal" style="padding-bottom: 18px;">
+    <div class="sync-strip">
+      <div class="sync-strip-info">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>
+          <span data-i18n="zh">每 6 小时自动同步自 GitHub（共 {REPOS.length} 个仓库 · 最近同步 {formatShortDate(SYNCED_AT)}）</span>
+          <span data-i18n="en">Auto-synced from GitHub every 6 hours ({REPOS.length} repos · updated {formatShortDate(SYNCED_AT)})</span>
+        </span>
+      </div>
+      <a
+        class="section-link"
+        href={SITE.githubUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        style="flex-shrink: 0;"
+      >
+        <span>github.com/{SITE.handle}</span>
+        <Icon name="arrow-up-right" size={15} />
+      </a>
+    </div>
+  </section>
+  <div class="sr-only" id="copy-live-status" aria-live="polite"></div>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const seg = document.querySelector('[data-filter-group="projects"]');
+    const grid = document.getElementById('home-project-grid');
+    if (seg && grid) {
+      seg.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-filter]');
+        if (!btn) return;
+        const filter = btn.getAttribute('data-filter');
+        seg.querySelectorAll('button').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        grid.querySelectorAll('[data-category]').forEach((card) => {
+          const match = filter === 'all' || card.getAttribute('data-category') === filter;
+          card.style.display = match ? 'flex' : 'none';
+        });
+      });
+    }
+
+    const liveEl = document.getElementById('copy-live-status');
+    document.querySelectorAll('[data-copy-email]').forEach((btn) => {
+      let timer = null;
+      btn.addEventListener('click', async () => {
+        const email = btn.getAttribute('data-copy-email');
+        if (!email) return;
+        try {
+          await navigator.clipboard.writeText(email);
+        } catch {
+          return;
+        }
+        btn.classList.add('is-copied');
+        if (liveEl) liveEl.textContent = `Copied ${email}`;
+        if (timer) clearTimeout(timer);
+        timer = setTimeout(() => {
+          btn.classList.remove('is-copied');
+        }, 1800);
+      });
+    });
+  })();
+</script>
