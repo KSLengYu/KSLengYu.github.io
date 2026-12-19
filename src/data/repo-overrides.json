@@ -8,7 +8,7 @@
     "NotionNext"
   ],
   "overrides": {
-    "SidecarFix-NV": {
+    "LYSidecarFix-NV": {
       "order": 1,
       "featured": true,
       "category": "kernel",
@@ -18,7 +18,7 @@
         "en": "Enable wired and wireless Apple Sidecar at 60fps on Hackintosh setups running the NullMoth NVIDIA driver."
       }
     },
-    "BtRpaFix-kext": {
+    "LYBtRpaFix": {
       "order": 2,
       "featured": true,
       "category": "kernel",
@@ -60,7 +60,7 @@
         "en": "Cross-platform workflow & bridge utility between macOS and Windows."
       }
     },
-    "LegionECMode-kext": {
+    "LYLegionECMode": {
       "order": 6,
       "featured": false,
       "category": "kernel",
