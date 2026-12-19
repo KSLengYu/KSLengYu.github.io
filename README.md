@@ -1,6 +1,6 @@
 # KSLengYu.github.io
 
-个人网站源码（Astro 5 + GitHub Pages），遵循 Apple Liquid Glass 视觉规范、统一面板排版与 Apple HIG 浅/深色模式，支持中英双语切换与 GitHub 仓库自动同步。
+个人网站源码（Astro 5 + GitHub Pages），线上地址：[kslengyu.github.io](https://kslengyu.github.io)。包含罗小黑主题切换（`LxhThemeSwitcher.astro`、32 张动态贴纸与翠绿 OG 分享图）及浅/深色模式，支持中英双语切换与 GitHub 仓库自动同步。
 
 ## 特性
 
@@ -24,3 +24,8 @@ npm run preview  # 本地预览构建产物
   - `hiddenRepos`：默认隐藏不展示的旧 Fork / 站内源码仓库，删除名字即可自动上站。
   - `overrides`：为重点项目设置排序、精选标识、中英摘要及上游 PR 归属；未在 `overrides` 里的新仓库会自动同步并显示。
 - **新增博客文章**：在 `src/content/posts/` 下新建 `.md` 文件即可。
+
+## 许可与素材声明
+
+- 站点源码按 [MIT License](LICENSE) 开源（Copyright (c) 2026 KSLengYu），仅覆盖源码本身。
+- 罗小黑 / 嘿咻贴纸素材（`public/lxh/`、`public/heixiu.png`）版权归原权利人（MTJJ / 罗小黑战记）所有，仅作个人非商业展示，不适用任何代码开源许可协议。
