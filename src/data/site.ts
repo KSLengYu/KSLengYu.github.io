@@ -84,7 +84,7 @@ export const DEVICES: DeviceItem[] = [
   {
     id: 'mbp-m1p',
     name: 'MacBook Pro (M1 Pro)',
-    os: 'macOS 26.7.2',
+    os: 'macOS 26.6.2',
     icon: 'laptop',
   },
   {
